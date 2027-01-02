@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html data-mods="pg-conta" lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — OC Atelier</title>
+  <meta name="description" content="Entre ou crie sua conta no OC Atelier.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101014">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="OC Atelier">
+  <meta name="apple-mobile-web-app-title" content="OC Atelier">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <link rel="manifest" href="manifest.json">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OC Atelier">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Entrar — OC Atelier">
+  <meta property="og:description" content="Entre ou crie sua conta no OC Atelier.">
+  <meta property="og:image" content="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Ícone do OC Atelier">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Entrar — OC Atelier">
+  <meta name="twitter:description" content="Entre ou crie sua conta no OC Atelier.">
+  <meta name="twitter:image" content="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <meta property="og:url" content="https://kall-lab.github.io/atelier/conta.html">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
+  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">← Voltar às OCs</a>
+      <h1 class="page-title">OC Atelier</h1>
+      <p class="site-subtitle">Entre ou crie sua conta</p>
+    </header>
+
+    <div class="ficha-tabs" role="tablist">
+      <button id="tabLogin" class="tab-btn active" type="button">Entrar</button>
+      <button id="tabSignup" class="tab-btn" type="button">Criar conta</button>
+    </div>
+
+    <div id="robo" style="display:flex;justify-content:center;margin-bottom:12px;"></div>
+
+    <form id="loginForm" class="form-card">
+      <div class="field">
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="loginPass">Senha</label>
+        <input id="loginPass" type="password" required autocomplete="current-password">
+      </div>
+      <p id="authMsg" class="form-error" role="alert" hidden></p>
+      <button class="btn-next" type="submit">Entrar</button>
+      <button id="btnReset" class="btn-ghost" type="button" style="width:100%;margin-top:8px;">Esqueci minha senha</button>
+      <p class="field-hint termos">Ao criar ou usar uma conta, você concorda com os <a href="termos.html" target="_blank">termos e condições</a>.</p>
+      <button class="btn-secondary btn-google" type="button" style="width:100%;margin-top:10px;">Continuar com Google</button>
+    </form>
+
+    <form id="signupForm" class="form-card" hidden>
+      <div class="field">
+        <label for="signupNome">Nome<span class="req">*</span></label>
+        <input id="signupNome" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="signupPerfil">Nome que vai mostrar no perfil<span class="req">*</span></label>
+        <input id="signupPerfil" type="text" required maxlength="40">
+      </div>
+      <div class="field">
+        <label for="signupEmail">E-mail<span class="req">*</span></label>
+        <input id="signupEmail" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="signupPass">Senha<span class="req">*</span></label>
+        <input id="signupPass" type="password" required minlength="6" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="signupConfirm">Confirmar senha<span class="req">*</span></label>
+        <input id="signupConfirm" type="password" required minlength="6" autocomplete="new-password">
+      </div>
+      <p class="field-hint">Seu nome, nome de perfil e foto ficam visíveis no seu perfil público.</p>
+      <p id="signupMsg" class="form-error" role="alert" hidden></p>
+      <p class="field-hint termos">Ao criar uma conta, você concorda com os <a href="termos.html" target="_blank">termos e condições</a>.</p>
+      <button class="btn-next" type="submit">Criar conta</button>
+      <button class="btn-secondary btn-google" type="button" style="width:100%;margin-top:10px;">Continuar com Google</button>
+    </form>
+  </div>
+
+  <script type="module" src="nuvem.js?v=15" onerror="alert('Falta o arquivo nuvem.js no site')"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+self.addEventListener("notificationclick",t=>{t.notification.close(),t.waitUntil(clients.openWindow(t.notification.data))}),self.addEventListener("push",t=>{const i=t.data?.json().data||{};t.waitUntil(self.registration.showNotification("OC Atelier",{body:i.corpo||"Você tem uma nova notificação.",tag:i.id,data:new URL(i.url||"index.html",self.registration.scope).href}))});

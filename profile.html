@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html data-mods="pg-profile" lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar perfil — OC Atelier</title>
+  <meta name="description" content="Ajuste seu perfil no OC Atelier.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101014">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="OC Atelier">
+  <meta name="apple-mobile-web-app-title" content="OC Atelier">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <link rel="manifest" href="manifest.json">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OC Atelier">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Editar perfil — OC Atelier">
+  <meta property="og:description" content="Ajuste seu perfil no OC Atelier.">
+  <meta property="og:image" content="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Ícone do OC Atelier">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Editar perfil — OC Atelier">
+  <meta name="twitter:description" content="Ajuste seu perfil no OC Atelier.">
+  <meta name="twitter:image" content="https://i.postimg.cc/QdwyKVjQ/Picsart-26-12-29-18-53-34-587.jpg">
+  <meta property="og:url" content="https://kall-lab.github.io/atelier/profile.html">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
+  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js">
+</head>
+<body>
+  <div class="container">
+    <a class="ir-achievements" href="/achievements/">🏆 Acessar Achievements</a>
+    <header class="page-header">
+      <a class="back-link" href="index.html">← Voltar às OCs</a>
+      <h1 class="page-title">Seu perfil</h1>
+      <p id="userEmail" class="site-subtitle">Carregando...</p>
+    </header>
+
+    <form id="profileForm" class="form-card" hidden>
+      <div class="field">
+        <img id="photoView" class="photo big" alt="Sua foto de perfil" hidden>
+        <label for="photoInput">Foto de perfil (visível para quem vê suas OCs e comentários)</label>
+        <input id="photoInput" type="file" accept="image/*">
+      </div>
+      <div id="verifyBox" class="field" hidden>
+        <p class="field-hint">Seu e-mail ainda não foi verificado. Verifique para avaliar e comentar.</p>
+        <button id="btnSend" class="btn-secondary" type="button">Enviar link de verificação</button>
+        <button id="btnCheck" class="btn-secondary" type="button">Já cliquei no link</button>
+      </div>
+      <div class="field">
+        <label for="profileDisplay">Nome exibido no perfil</label>
+        <input id="profileDisplay" type="text" required maxlength="40">
+      </div>
+      <p class="field-hint">Seu nome, nome de exibição e foto são públicos.</p>
+      <p id="profileStatus" class="field-hint"></p>
+      <button class="btn-next" type="submit">Salvar perfil</button>
+      <button id="btnLogout" class="btn-ghost" type="button" style="width:100%;margin-top:10px;">Sair da conta</button>
+    </form>
+    <div id="extra" class="form-card"></div>
+    <div id="seguranca" class="form-card"></div>
+    <p id="extraStatus" class="field-hint" role="status"></p>
+  </div>
+
+  <script type="module" src="nuvem.js?v=15" onerror="alert('Falta o arquivo nuvem.js no site')"></script>
+</body>
+</html>
